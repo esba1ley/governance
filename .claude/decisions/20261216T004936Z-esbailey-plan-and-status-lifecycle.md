@@ -2,7 +2,7 @@
 date: 2026-12-09
 author: esbailey
 supersedes: []
-superseded_by: [20261216T065945Z-esbailey-status-as-of-in-body]
+superseded_by: [20261216T065945Z-esbailey-status-as-of-in-body, 20261216T071710Z-esbailey-status-drop-branch]
 ---
 
 # `PLAN.md` and `STATUS.md`: what they hold and when they change

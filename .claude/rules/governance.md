@@ -65,18 +65,18 @@ supersedes its approval. Git keeps the history: `git log -- .claude/PLAN.md`.
 
 ## Status
 
-- `STATUS.md` is short: branch, plan position, last session, next step,
-  blockers. Facts that have an owner are cited, not restated.
+- `STATUS.md` is short: plan position, last session, next step, blockers.
+  Facts that have an owner are cited, not restated.
 - Its **Last session** bullet names, in backticks, the journal entry it was
-  written against, or says `none`. If a newer journal entry exists, or the
-  branch disagrees with git, `STATUS.md` is stale. Say so, and trust the
-  owners.
+  written against, or says `none`. If a newer journal entry exists,
+  `STATUS.md` is stale. Say so, and trust the owners.
 - It has no frontmatter. The import drops frontmatter, so anything kept
   there never reaches Claude.
-- It holds nothing that a push, pull or fetch can change: no ahead or
-  behind counts, no "not pushed", no remote branch positions. Committing
-  `STATUS.md` and then pushing makes such a fact false at once, and
-  `claude-status-check` cannot see it.
+- It holds nothing that a git operation other than committing it can
+  change: no current branch, no ahead or behind counts, no "not pushed".
+  The file travels with every merge, checkout and push, and each of those
+  would make such a fact false without touching it. Git reports these
+  facts itself.
 - `CLAUDE.md` imports it, so it is in context at session start.
 - On a merge conflict, rewrite `STATUS.md` from the owners instead of merging
   it.

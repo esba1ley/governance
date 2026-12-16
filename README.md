@@ -39,7 +39,7 @@ claude plugin install governance@governance
 ```
 
 To pin a release, add `#<tag>` to the marketplace source, e.g.
-`esba1ley/governance#v0.3.0`. To try a local checkout for one session
+`esba1ley/governance#v0.4.0`. To try a local checkout for one session
 without installing it, use `claude --plugin-dir /path/to/governance`.
 
 The rules bind only projects that have been scaffolded with
@@ -98,8 +98,8 @@ enabled, and run from any shell by full path:
 - `claude-init <type> [root]` — the scaffold behind `/governance:init`.
 - `claude-status-check [root]` — exit 1 if `STATUS.md` is stale: its
   **Last session** bullet does not name the newest journal entry, its
-  branch disagrees with git, its plan bullet disagrees with whether
-  `PLAN.md` exists, or a bullet is still a template placeholder.
+  plan bullet disagrees with whether `PLAN.md` exists, or a bullet is
+  still a template placeholder.
 
 The scripts are POSIX `sh` and need only `git` and the standard utilities.
 
