@@ -41,7 +41,7 @@ too, in the same commit. Its drift notes list any copy that differs.
   same name.
 - Nothing personal or organization-specific goes in `templates/`, `skills/`
   or `bin/`. Example users are `jdoe`, and example hosts use `example.com`.
-- Every release bumps `version` in `.claude-plugin/plugin.json` and tags
+- Every release bumps the version with `bump2version` and tags
   `v<version>`; see the README, Releasing.
 
 ## Entry Points
