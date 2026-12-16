@@ -4,9 +4,9 @@
 #
 # Usage: claude-status-check [project-root]
 #
-# Checks only what a command can contradict: as_of against the newest
-# journal entry, the Branch bullet against git, and the Plan bullet against
-# whether PLAN.md exists. Prose is not checked.
+# Checks only what a command can contradict: the Last session bullet
+# against the newest journal entry, the Branch bullet against git, and the
+# Plan bullet against whether PLAN.md exists. Prose is not checked.
 LC_ALL=C
 export LC_ALL
 
@@ -19,12 +19,13 @@ status=$root/.claude/STATUS.md
 [ -f "$status" ] || die "$status not found"
 rc=0
 
-# as_of comes from the frontmatter block that opens the file
-as_of=$(awk 'NR == 1 { if ($0 != "---") exit; next }
-             $0 == "---" { exit }
-             /^as_of:/ { sub(/^as_of:[ \t]*/, ""); sub(/[ \t\r]+$/, "")
-                         print; exit }' "$status")
-[ -n "$as_of" ] || die "no as_of: field in the frontmatter of $status"
+# the first `code span` after "Last session:", else its first word. This
+# is STATUS.md's as-of mark; it is not frontmatter because an @-import
+# drops frontmatter, and Claude would never see it.
+last=$(sed -n -e 's/^- \*\*Last session:\*\* *`\([^`]*\)`.*/\1/p' -e t \
+  -e 's/^- \*\*Last session:\*\* *\([^ ,;]*\).*/\1/p' "$status" | head -n 1)
+last=${last%.}
+[ -n "$last" ] || die "no Last session bullet in $status"
 
 # a bullet still holding its <placeholder> was never written; the checks
 # below would only misread the placeholder text
@@ -39,8 +40,9 @@ newest=none
 for f in "$root"/.claude/journal/2*.md; do
   [ -e "$f" ] && newest=$(basename -- "$f" .md)
 done
-[ "$as_of" = "$newest" ] ||
-  stale "as_of is '$as_of'; the newest journal entry is '$newest'"
+[ "$last" = "$newest" ] ||
+  stale "the Last session bullet says '$last'; the newest journal entry is" \
+    "'$newest'"
 
 # the first `code span` after "Branch:", else its first word
 if branch=$(git -C "$root" symbolic-ref --short -q HEAD 2>/dev/null); then

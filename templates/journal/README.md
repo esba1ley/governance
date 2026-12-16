@@ -26,7 +26,8 @@ Create with `claude-journal <slug>`. Refer to an entry by its filename without
   lists it under `corrects:` and says what was wrong; the earlier file stays as
   written, so the log shows what was believed at the time.
 - Don't restate decision reasoning — cite the decision entry instead.
-- After writing the entry, rewrite `STATUS.md` with `as_of:` naming it.
+- After writing the entry, rewrite `STATUS.md` with its **Last session**
+  bullet naming it.
 
 ## Entry template
 

@@ -53,10 +53,12 @@ See `20261216T004935Z-esbailey-plugin-plus-project-rule`.
   therefore never rewrites a project's rule; the project takes changes
   deliberately. **[fixed]**
 - **`bin/claude-status-check`** — exits 1 when `STATUS.md` disagrees with
-  what a command can check: `as_of` against the newest journal entry, the
-  Branch bullet against git, the Plan bullet against whether `PLAN.md`
-  exists, and unfilled template bullets. Prose is not checked. See
-  `20261216T004936Z-esbailey-plan-and-status-lifecycle`. **[fixed]**
+  what a command can check: the Last session bullet against the newest
+  journal entry, the Branch bullet against git, the Plan bullet against
+  whether `PLAN.md` exists, and unfilled template bullets. Prose is not
+  checked. `STATUS.md` has no frontmatter, because the `@STATUS.md` import
+  drops it. See `20261216T004936Z-esbailey-plan-and-status-lifecycle` and
+  `20261216T065945Z-esbailey-status-as-of-in-body`. **[fixed]**
 - **`skills/`** — `init` and `split-legacy` run only when the user types
   them. `adopt-plan` and `wrap` may also be invoked by Claude, and both
   stop in any project without `.claude/rules/governance.md`, because a
@@ -76,7 +78,7 @@ See `20261216T004935Z-esbailey-plugin-plus-project-rule`.
 - **A session:** Claude reads `CLAUDE.md`, which imports `STATUS.md`, plus
   `rules/governance.md`. It writes entries through `claude-entry`, and at
   the end writes a journal entry, then `PLAN.md` step states, then
-  `STATUS.md` with `as_of` naming that entry.
+  `STATUS.md` with its Last session bullet naming that entry.
 - **A plan:** plan mode's file outside the repository → `adopt-plan` → an
   approval decision plus `.claude/PLAN.md` → deleted when finished, kept in
   git history.

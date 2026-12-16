@@ -1,7 +1,3 @@
----
-as_of: none
----
-
 # Status
 
 Where the work stands, for a cold start. Derived from the files it cites and

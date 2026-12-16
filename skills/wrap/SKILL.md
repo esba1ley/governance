@@ -42,9 +42,9 @@ first.
    delete `PLAN.md` and say so in the journal entry.
 3. **Status.** Rewrite `.claude/STATUS.md` from scratch, from git, `PLAN.md`,
    `decisions/` and the journal entry just written, following
-   `rules/governance.md`, "Status". Set `as_of:` to the new journal entry's
-   name. Keep the five bullets short: cite owners rather than restating
-   them.
+   `rules/governance.md`, "Status". The **Last session** bullet names the
+   new journal entry in backticks, first. Keep the five bullets short: cite
+   owners rather than restating them.
 4. **Check.** Run `"${CLAUDE_PLUGIN_ROOT}/bin/claude-status-check"`. It must
    exit 0. If it reports stale, fix `STATUS.md` and run it again.
 5. Tell the user the journal entry's name, the plan position, and anything

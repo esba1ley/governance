@@ -67,9 +67,12 @@ supersedes its approval. Git keeps the history: `git log -- .claude/PLAN.md`.
 
 - `STATUS.md` is short: branch, plan position, last session, next step,
   blockers. Facts that have an owner are cited, not restated.
-- Its `as_of:` field names the journal entry it was written against. If a
-  newer journal entry exists, or the branch disagrees with git, `STATUS.md`
-  is stale. Say so, and trust the owners.
+- Its **Last session** bullet names, in backticks, the journal entry it was
+  written against, or says `none`. If a newer journal entry exists, or the
+  branch disagrees with git, `STATUS.md` is stale. Say so, and trust the
+  owners.
+- It has no frontmatter. The import drops frontmatter, so anything kept
+  there never reaches Claude.
 - `CLAUDE.md` imports it, so it is in context at session start.
 - On a merge conflict, rewrite `STATUS.md` from the owners instead of merging
   it.
@@ -83,7 +86,8 @@ nothing:
    verified (including verification that failed or was skipped), and what is
    still open. Cite decision entries; do not restate their reasoning.
 2. Update step states in `PLAN.md`, if a plan is running.
-3. Rewrite `STATUS.md`, with `as_of:` naming the new journal entry.
+3. Rewrite `STATUS.md`, with its **Last session** bullet naming the new
+   journal entry.
 
 `/governance:wrap` does all three.
 

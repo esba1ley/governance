@@ -92,9 +92,9 @@ enabled, and run from any shell by full path:
   if set, else the part of `git config user.email` before the `@`.
 - `claude-init <type> [root]` — the scaffold behind `/governance:init`.
 - `claude-status-check [root]` — exit 1 if `STATUS.md` is stale: its
-  `as_of:` is not the newest journal entry, its branch disagrees with git,
-  its plan bullet disagrees with whether `PLAN.md` exists, or a bullet is
-  still a template placeholder.
+  **Last session** bullet does not name the newest journal entry, its
+  branch disagrees with git, its plan bullet disagrees with whether
+  `PLAN.md` exists, or a bullet is still a template placeholder.
 
 The scripts are POSIX `sh` and need only `git` and the standard utilities.
 
