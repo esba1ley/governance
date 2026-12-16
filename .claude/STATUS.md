@@ -6,8 +6,7 @@ Rewritten at the end of every session; see `rules/governance.md`.
 
 - **Branch:** `develop`. Latest release `v0.3.0`.
 - **Plan:** none.
-- **Last session:** `20261216T071058Z-esbailey-claude-code-only`, which kept `bin/` and made the plugin
-  Claude Code only.
-- **Next:** update the installed plugin to 0.3.0. An icon, only if the
-  plugin goes to the plugin directory.
+- **Last session:** `20261216T071153Z-esbailey-merge-claude-code-only`, closing the session that moved the as-of mark
+  and released v0.2.0 and v0.3.0.
+- **Next:** none set. Open questions are in that entry, Still open.
 - **Blocked on:** nothing.
