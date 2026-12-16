@@ -58,13 +58,14 @@ the Bash tool's PATH. See `20261216T071044Z-esbailey-claude-code-only`. **[fixed
   deliberately. **[fixed]**
 - **`bin/claude-status-check`** — exits 1 when `STATUS.md` disagrees with
   what a command can check: the Last session bullet against the newest
-  journal entry, the Branch bullet against git, the Plan bullet against
-  whether `PLAN.md` exists, and unfilled template bullets. Prose is not
-  checked. `STATUS.md` has no frontmatter, because the `@STATUS.md` import
-  drops it. It holds no remote state, which a push changes and the check
-  cannot see. See `20261216T004936Z-esbailey-plan-and-status-lifecycle`,
+  journal entry, the Plan bullet against whether `PLAN.md` exists, and
+  unfilled template bullets. Prose is not checked. `STATUS.md` has no
+  frontmatter, because the `@STATUS.md` import drops it. It holds nothing
+  a git operation other than its own commit can change, the current
+  branch included. See
+  `20261216T004936Z-esbailey-plan-and-status-lifecycle`,
   `20261216T065945Z-esbailey-status-as-of-in-body` and
-  `20261216T070749Z-esbailey-status-no-remote-state`. **[fixed]**
+  `20261216T071710Z-esbailey-status-drop-branch`. **[fixed]**
 - **`skills/`** — `init` and `split-legacy` run only when the user types
   them. `adopt-plan` and `wrap` may also be invoked by Claude, and both
   stop in any project without `.claude/rules/governance.md`, because a

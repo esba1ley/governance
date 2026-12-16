@@ -2,7 +2,7 @@
 date: 2026-12-15
 author: esbailey
 supersedes: []
-superseded_by: []
+superseded_by: [20261216T071710Z-esbailey-status-drop-branch]
 ---
 
 # `STATUS.md` holds no remote state

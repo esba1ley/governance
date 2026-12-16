@@ -5,8 +5,8 @@
 # Usage: claude-status-check [project-root]
 #
 # Checks only what a command can contradict: the Last session bullet
-# against the newest journal entry, the Branch bullet against git, and the
-# Plan bullet against whether PLAN.md exists. Prose is not checked.
+# against the newest journal entry, and the Plan bullet against whether
+# PLAN.md exists. Prose is not checked.
 LC_ALL=C
 export LC_ALL
 
@@ -43,15 +43,6 @@ done
 [ "$last" = "$newest" ] ||
   stale "the Last session bullet says '$last'; the newest journal entry is" \
     "'$newest'"
-
-# the first `code span` after "Branch:", else its first word
-if branch=$(git -C "$root" symbolic-ref --short -q HEAD 2>/dev/null); then
-  said=$(sed -n -e 's/^- \*\*Branch:\*\* *`\([^`]*\)`.*/\1/p' -e t \
-    -e 's/^- \*\*Branch:\*\* *\([^ ,;]*\).*/\1/p' "$status" | head -n 1)
-  said=${said%.}
-  [ "$said" = "$branch" ] ||
-    stale "the Branch bullet says '$said'; git says '$branch'"
-fi
 
 plan=$(sed -n 's/^- \*\*Plan:\*\* *//p' "$status" | head -n 1)
 if [ -f "$root/.claude/PLAN.md" ]; then
