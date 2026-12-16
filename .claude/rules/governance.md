@@ -73,6 +73,10 @@ supersedes its approval. Git keeps the history: `git log -- .claude/PLAN.md`.
   owners.
 - It has no frontmatter. The import drops frontmatter, so anything kept
   there never reaches Claude.
+- It holds nothing that a push, pull or fetch can change: no ahead or
+  behind counts, no "not pushed", no remote branch positions. Committing
+  `STATUS.md` and then pushing makes such a fact false at once, and
+  `claude-status-check` cannot see it.
 - `CLAUDE.md` imports it, so it is in context at session start.
 - On a merge conflict, rewrite `STATUS.md` from the owners instead of merging
   it.

@@ -39,7 +39,7 @@ claude plugin install governance@governance
 ```
 
 To pin a release, add `#<tag>` to the marketplace source, e.g.
-`esba1ley/governance#v0.2.0`. To try a local checkout for one session
+`esba1ley/governance#v0.3.0`. To try a local checkout for one session
 without installing it, use `claude --plugin-dir /path/to/governance`.
 
 The rules bind only projects that have been scaffolded with
@@ -68,10 +68,14 @@ reaches users who already have the plugin. For each release:
 
 1. Bump the version with `bump2version <major|minor|patch>`, following
    semantic versioning. `.bumpversion.cfg` lists the files it changes,
-   including `version` in `.claude-plugin/plugin.json`. Any change to `templates/rules/governance.md` that changes
-   what Claude must do is at least a minor version.
+   including `version` in `.claude-plugin/plugin.json`. Any change to
+   `templates/rules/governance.md` that changes what Claude must do is at
+   least a minor version.
 2. Run `claude plugin validate .` and the script checks.
-3. Commit, tag the commit `v<version>`, and push the commit and the tag.
+3. Commit, then tag the release commit with an annotated tag,
+   `git tag -a v<version> -m v<version>`, and push the commit and the tag.
+   Lightweight tags carry no tagger or date, and `git describe` skips them
+   by default. `v0.1.0` predates this rule and is lightweight.
 
 ## Use
 

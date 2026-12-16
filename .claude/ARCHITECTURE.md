@@ -57,8 +57,10 @@ See `20261216T004935Z-esbailey-plugin-plus-project-rule`.
   journal entry, the Branch bullet against git, the Plan bullet against
   whether `PLAN.md` exists, and unfilled template bullets. Prose is not
   checked. `STATUS.md` has no frontmatter, because the `@STATUS.md` import
-  drops it. See `20261216T004936Z-esbailey-plan-and-status-lifecycle` and
-  `20261216T065945Z-esbailey-status-as-of-in-body`. **[fixed]**
+  drops it. It holds no remote state, which a push changes and the check
+  cannot see. See `20261216T004936Z-esbailey-plan-and-status-lifecycle`,
+  `20261216T065945Z-esbailey-status-as-of-in-body` and
+  `20261216T070749Z-esbailey-status-no-remote-state`. **[fixed]**
 - **`skills/`** — `init` and `split-legacy` run only when the user types
   them. `adopt-plan` and `wrap` may also be invoked by Claude, and both
   stop in any project without `.claude/rules/governance.md`, because a
