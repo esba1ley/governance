@@ -68,10 +68,14 @@ reaches users who already have the plugin. For each release:
 
 1. Bump the version with `bump2version <major|minor|patch>`, following
    semantic versioning. `.bumpversion.cfg` lists the files it changes,
-   including `version` in `.claude-plugin/plugin.json`. Any change to `templates/rules/governance.md` that changes
-   what Claude must do is at least a minor version.
+   including `version` in `.claude-plugin/plugin.json`. Any change to
+   `templates/rules/governance.md` that changes what Claude must do is at
+   least a minor version.
 2. Run `claude plugin validate .` and the script checks.
-3. Commit, tag the commit `v<version>`, and push the commit and the tag.
+3. Commit, then tag the release commit with an annotated tag,
+   `git tag -a v<version> -m v<version>`, and push the commit and the tag.
+   Lightweight tags carry no tagger or date, and `git describe` skips them
+   by default. `v0.1.0` predates this rule and is lightweight.
 
 ## Use
 

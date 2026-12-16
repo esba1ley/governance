@@ -41,8 +41,8 @@ too, in the same commit. Its drift notes list any copy that differs.
   same name.
 - Nothing personal or organization-specific goes in `templates/`, `skills/`
   or `bin/`. Example users are `jdoe`, and example hosts use `example.com`.
-- Every release bumps the version with `bump2version` and tags
-  `v<version>`; see the README, Releasing.
+- Every release bumps the version with `bump2version` and gets an
+  annotated tag `v<version>`; see the README, Releasing.
 
 ## Entry Points
 - `templates/rules/governance.md` — the convention itself, as Claude reads
