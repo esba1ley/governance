@@ -39,7 +39,7 @@ claude plugin install governance@governance
 ```
 
 To pin a release, add `#<tag>` to the marketplace source, e.g.
-`esba1ley/governance#v0.1.0`. To try a local checkout for one session
+`esba1ley/governance#v0.2.0`. To try a local checkout for one session
 without installing it, use `claude --plugin-dir /path/to/governance`.
 
 The rules bind only projects that have been scaffolded with
@@ -66,8 +66,9 @@ Claude Code installs a new copy only when `version` in
 `.claude-plugin/plugin.json` changes. A push without a version bump never
 reaches users who already have the plugin. For each release:
 
-1. Bump `version` in `.claude-plugin/plugin.json`, following semantic
-   versioning. Any change to `templates/rules/governance.md` that changes
+1. Bump the version with `bump2version <major|minor|patch>`, following
+   semantic versioning. `.bumpversion.cfg` lists the files it changes,
+   including `version` in `.claude-plugin/plugin.json`. Any change to `templates/rules/governance.md` that changes
    what Claude must do is at least a minor version.
 2. Run `claude plugin validate .` and the script checks.
 3. Commit, tag the commit `v<version>`, and push the commit and the tag.
