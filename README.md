@@ -39,7 +39,7 @@ claude plugin install governance@governance
 ```
 
 To pin a release, add `#<tag>` to the marketplace source, e.g.
-`esba1ley/governance#v0.2.0`. To try a local checkout for one session
+`esba1ley/governance#v0.3.0`. To try a local checkout for one session
 without installing it, use `claude --plugin-dir /path/to/governance`.
 
 The rules bind only projects that have been scaffolded with
