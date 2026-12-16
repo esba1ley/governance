@@ -1,6 +1,6 @@
 {
   "name": "governance",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A per-project design record for Claude Code: architecture, one-file-per-entry decisions and journal, the plan of record, and a cold-start status summary.",
   "author": {
     "name": "Erik S. Bailey",
