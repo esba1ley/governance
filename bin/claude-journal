@@ -1,0 +1,3 @@
+#!/bin/sh
+# claude-journal — new journal entry. Usage: claude-journal <slug>
+exec "$(dirname -- "$0")/claude-entry" journal "$@"

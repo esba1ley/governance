@@ -1,0 +1,3 @@
+#!/bin/sh
+# claude-decision — new decision entry. Usage: claude-decision <slug>
+exec "$(dirname -- "$0")/claude-entry" decisions "$@"

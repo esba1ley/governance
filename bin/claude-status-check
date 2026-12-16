@@ -1,0 +1,64 @@
+#!/bin/sh
+# claude-status-check — report whether .claude/STATUS.md has gone stale.
+# Exit 0 if current, 1 if stale, 2 if it cannot tell.
+#
+# Usage: claude-status-check [project-root]
+#
+# Checks only what a command can contradict: as_of against the newest
+# journal entry, the Branch bullet against git, and the Plan bullet against
+# whether PLAN.md exists. Prose is not checked.
+LC_ALL=C
+export LC_ALL
+
+die() { printf '%s\n' "claude-status-check: $*" >&2; exit 2; }
+stale() { printf '%s\n' "stale: $*"; rc=1; }
+
+[ "$#" -le 1 ] || die "usage: claude-status-check [project-root]"
+root=${1:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)}
+status=$root/.claude/STATUS.md
+[ -f "$status" ] || die "$status not found"
+rc=0
+
+# as_of comes from the frontmatter block that opens the file
+as_of=$(awk 'NR == 1 { if ($0 != "---") exit; next }
+             $0 == "---" { exit }
+             /^as_of:/ { sub(/^as_of:[ \t]*/, ""); sub(/[ \t\r]+$/, "")
+                         print; exit }' "$status")
+[ -n "$as_of" ] || die "no as_of: field in the frontmatter of $status"
+
+# a bullet still holding its <placeholder> was never written; the checks
+# below would only misread the placeholder text
+unfilled=$(sed -n 's/^- \*\*\([^*]*\):\*\* *<.*/\1/p' "$status" | tr '\n' ' ')
+if [ -n "$unfilled" ]; then
+  printf '%s\n' "stale: unfilled template bullets: ${unfilled% }"
+  exit 1
+fi
+
+# pathname expansion sorts, and entry names start with the timestamp
+newest=none
+for f in "$root"/.claude/journal/2*.md; do
+  [ -e "$f" ] && newest=$(basename -- "$f" .md)
+done
+[ "$as_of" = "$newest" ] ||
+  stale "as_of is '$as_of'; the newest journal entry is '$newest'"
+
+# the first `code span` after "Branch:", else its first word
+if branch=$(git -C "$root" symbolic-ref --short -q HEAD 2>/dev/null); then
+  said=$(sed -n -e 's/^- \*\*Branch:\*\* *`\([^`]*\)`.*/\1/p' -e t \
+    -e 's/^- \*\*Branch:\*\* *\([^ ,;]*\).*/\1/p' "$status" | head -n 1)
+  said=${said%.}
+  [ "$said" = "$branch" ] ||
+    stale "the Branch bullet says '$said'; git says '$branch'"
+fi
+
+plan=$(sed -n 's/^- \*\*Plan:\*\* *//p' "$status" | head -n 1)
+if [ -f "$root/.claude/PLAN.md" ]; then
+  case "$plan" in
+    '' | [Nn]one*) stale "PLAN.md exists; the Plan bullet says '$plan'" ;;
+  esac
+else
+  case "$plan" in
+    *PLAN.md*) stale "the Plan bullet cites PLAN.md, which does not exist" ;;
+  esac
+fi
+exit "$rc"

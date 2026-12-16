@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "governance",
+  "description": "The governance plugin for Claude Code: a per-project design record.",
+  "owner": {
+    "name": "esba1ley",
+    "url": "https://github.com/esba1ley"
+  },
+  "plugins": [
+    {
+      "name": "governance",
+      "description": "A per-project design record: architecture, one-file-per-entry decisions and journal, the plan of record, and a cold-start status summary.",
+      "source": "./"
+    }
+  ]
+}

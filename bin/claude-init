@@ -1,0 +1,59 @@
+#!/bin/sh
+# claude-init — scaffold a project's .claude/ governance files.
+# Idempotent: never overwrites an existing file. Reports convention files
+# that differ from the plugin's copy, so a project can pick up updates.
+#
+# Usage: claude-init <type> [project-root]
+#   type: code | document | research | presentation
+#   project-root defaults to the current directory
+LC_ALL=C
+export LC_ALL
+
+types='code document research presentation'
+die() { printf '%s\n' "claude-init: $*" >&2; exit 1; }
+say() { printf '%s\n' "claude-init: $*"; }
+
+[ "$#" -ge 1 ] && [ "$#" -le 2 ] ||
+  die "usage: claude-init <type> [project-root]; types: $types"
+type=$1
+case "$type" in
+  '' | *[!a-z]*) die "unknown type '$type'. Valid: $types" ;;
+esac
+case " $types " in
+  *" $type "*) ;;
+  *) die "unknown type '$type'. Valid: $types" ;;
+esac
+
+tpl=$(cd -- "$(dirname -- "$0")/../templates" && pwd) ||
+  die "templates not found beside $0"
+root=${2:-.}
+[ -d "$root" ] || die "$root is not a directory"
+dst=$root/.claude
+
+# copy <template> <path under .claude/>: create if missing, never overwrite
+copy() {
+  if [ -e "$dst/$2" ]; then
+    say "keep existing .claude/$2"
+  elif mkdir -p "$(dirname -- "$dst/$2")" && cp "$tpl/$1" "$dst/$2"; then
+    say "created .claude/$2"
+  else
+    die "failed to create .claude/$2"
+  fi
+}
+
+copy "$type/CLAUDE.md" CLAUDE.md
+copy "$type/ARCHITECTURE.md" ARCHITECTURE.md
+copy STATUS.md STATUS.md
+# conventions: the same in every project, so a difference means drift
+for f in rules/governance.md decisions/README.md journal/README.md; do
+  copy "$f" "$f"
+  cmp -s "$tpl/$f" "$dst/$f" ||
+    say "note: .claude/$f differs from the plugin's; see: diff '$tpl/$f' '$dst/$f'"
+done
+
+grep -q '^@STATUS\.md' "$dst/CLAUDE.md" ||
+  say "note: .claude/CLAUDE.md does not import STATUS.md; add a line '@STATUS.md'"
+if [ -f "$dst/DECISIONS.md" ] || [ -f "$dst/JOURNAL.md" ]; then
+  say "note: legacy DECISIONS.md/JOURNAL.md present; split them with /governance:split-legacy"
+fi
+say "done ($type, $root)"

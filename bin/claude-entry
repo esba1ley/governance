@@ -1,0 +1,62 @@
+#!/bin/sh
+# claude-entry — create .claude/<kind>/<UTC-timestamp>-<user>-<slug>.md.
+# Shared by claude-decision and claude-journal. Prints the new path.
+#
+# Usage: claude-entry <decisions|journal> <slug>
+#
+# <user> is `git config governance.user` if set, else the part of
+# `git config user.email` before the `@`.
+LC_ALL=C
+export LC_ALL
+
+die() { printf '%s\n' "$*" >&2; exit 1; }
+
+case "${1-}" in
+  decisions) fn=claude-decision ;;
+  journal) fn=claude-journal ;;
+  *) die "claude-entry: usage: claude-entry <decisions|journal> <slug>" ;;
+esac
+[ "$#" -eq 2 ] || die "$fn: usage: $fn <kebab-case-slug>"
+kind=$1
+slug=$2
+
+case "$slug" in
+  '' | -* | *- | *--* | *[!a-z0-9-]*)
+    die "$fn: slug must be lowercase kebab-case: '$slug'" ;;
+esac
+
+top=$(git rev-parse --show-toplevel 2>/dev/null) || top=$PWD
+dir=$top/.claude/$kind
+[ -d "$dir" ] || die "$fn: $dir not found; run claude-init first"
+
+user=$(git config --get governance.user 2>/dev/null)
+if [ -z "$user" ]; then
+  email=$(git config --get user.email 2>/dev/null)
+  user=${email%%@*}
+fi
+case "$user" in
+  '') die "$fn: set git config user.email, or governance.user" ;;
+  *[!A-Za-z0-9._-]*)
+    die "$fn: '$user' is unsafe in a filename; set git config governance.user" ;;
+esac
+
+# Decisions carry both directions of supersession; journal entries only
+# point back at what they correct.
+if [ "$kind" = decisions ]; then
+  refs='supersedes: []
+superseded_by: []'
+else
+  refs='corrects: []'
+fi
+
+stamp=$(date -u +%Y%m%dT%H%M%SZ)
+out=$dir/$stamp-$user-$slug.md
+title=$(printf '%s' "$slug" | tr - ' ')
+
+# noclobber makes the existence check and the create a single step
+(
+  set -C
+  printf '%s\n' '---' "date: $(date +%Y-%m-%d)" "author: $user" "$refs" \
+    '---' '' "# $title" '' > "$out"
+) 2>/dev/null || die "$fn: cannot create $out; does it already exist?"
+printf '%s\n' "$out"
