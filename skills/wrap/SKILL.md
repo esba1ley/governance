@@ -43,7 +43,7 @@ first.
 3. **Status.** Rewrite `.claude/STATUS.md` from scratch, from git, `PLAN.md`,
    `decisions/` and the journal entry just written, following
    `rules/governance.md`, "Status". The **Last session** bullet names the
-   new journal entry in backticks, first. Keep the five bullets short: cite
+   new journal entry in backticks, first. Keep the four bullets short: cite
    owners rather than restating them.
 4. **Check.** Run `"${CLAUDE_PLUGIN_ROOT}/bin/claude-status-check"`. It must
    exit 0. If it reports stale, fix `STATUS.md` and run it again.
