@@ -29,6 +29,10 @@ The plugin has two halves, split by how Claude Code loads them:
 See `20261216T004935Z-esbailey-plugin-plus-project-rule`.
 **[fixed]**
 
+The plugin targets Claude Code only. It needs a local repository and a
+shell, which claude.ai does not offer, so its scripts stay in `bin/`, on
+the Bash tool's PATH. See `20261216T071044Z-esbailey-claude-code-only`. **[fixed]**
+
 ## Components
 
 - **`templates/rules/governance.md`** — the convention as Claude reads it:
