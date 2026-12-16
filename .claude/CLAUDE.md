@@ -25,7 +25,9 @@ too, in the same commit. Its drift notes list any copy that differs.
 - No build step. The plugin is loaded from the source tree.
 - Validate: `claude plugin validate . --strict` checks `marketplace.json`;
   `claude plugin validate .claude-plugin/plugin.json --strict` checks the
-  manifest.
+  manifest. Both fail on one expected warning: claude.ai refuses files in
+  `bin/`. The plugin targets Claude Code only, so that warning stays; see
+  `20261216T071044Z-esbailey-claude-code-only`. Any other warning is a real failure.
 - Syntax: `for f in bin/*; do dash -n "$f" && sh -n "$f"; done`
 - Try it: `claude --plugin-dir .` in a scratch repository. Scaffold the
   scratch repository with `bin/claude-init`; never point the scripts at a
